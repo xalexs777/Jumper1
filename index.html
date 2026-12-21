@@ -8,23 +8,22 @@
   <meta name="theme-color" content="#ff3b7f" />
   <style>
     :root {
-      --bg1: #120924;
-      --bg2: #241046;
-      --panel: rgba(20, 11, 40, 0.9);
+      --bg1: #120624;
+      --bg2: #2b0f4e;
+      --panel: rgba(24, 10, 48, 0.9);
       --accent: #ff3b7f;
       --accent2: #ffd166;
       --ok: #38e59d;
-      --warn: #ff9f1c;
       --text: #fff7fb;
     }
     * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
     html, body {
       margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden;
-      background: radial-gradient(circle at 50% 20%, var(--bg2), var(--bg1));
+      background: radial-gradient(circle at 50% 15%, var(--bg2), var(--bg1));
       color: var(--text); font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       touch-action: none;
     }
-    #app { position: relative; width: 100%; height: 100%; display: flex; flex-direction: column; }
+    #app { position: relative; width: 100%; height: 100%; }
     canvas { display: block; width: 100%; height: 100%; }
 
     .topbar {
@@ -34,10 +33,10 @@
     }
     .topbar .group { display: flex; flex-wrap: wrap; gap: 6px; pointer-events: auto; }
     .pill, button.btn {
-      border: 1px solid rgba(255,255,255,0.2);
+      border: 1px solid rgba(255, 209, 102, 0.35);
       background: var(--panel); color: var(--text);
       border-radius: 999px; padding: 7px 12px; font-size: 13px; font-weight: 700;
-      cursor: pointer; backdrop-filter: blur(6px);
+      cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,0.35);
     }
     button.btn:active { transform: scale(0.96); }
     button.btn.primary { background: linear-gradient(135deg, #ff3b7f, #ff7b54); border: none; color: #fff; }
@@ -47,18 +46,23 @@
     .overlay {
       position: fixed; inset: 0; z-index: 30;
       display: none; align-items: center; justify-content: center;
-      background: rgba(9, 4, 20, 0.78); padding: 14px;
+      background: rgba(9, 4, 20, 0.8); padding: 14px;
     }
     .overlay.open { display: flex; }
     .card {
       width: min(760px, 100%); max-height: 88vh; overflow-y: auto;
-      background: #1b0f36; border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 20px; padding: 18px; box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+      background: linear-gradient(180deg, #241046, #14082a);
+      border: 2px solid rgba(255, 209, 102, 0.32);
+      border-radius: 22px; padding: 18px; box-shadow: 0 22px 64px rgba(0,0,0,0.6);
+    }
+    .tent-bar {
+      height: 14px; border-radius: 999px; margin-bottom: 12px;
+      background: repeating-linear-gradient(90deg, #ff3b7f 0 22px, #fff7fb 22px 44px);
     }
     h1, h2, h3 { margin: 0 0 10px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
     .tile {
-      background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.16);
       border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 6px;
     }
     .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
@@ -74,20 +78,20 @@
     .pad { display: flex; gap: 10px; pointer-events: auto; }
     .tbtn {
       width: 68px; height: 68px; border-radius: 20px;
-      border: 2px solid rgba(255,255,255,0.28); background: rgba(25,13,52,0.72);
+      border: 2px solid rgba(255,209,102,0.45); background: rgba(25,13,52,0.78);
       color: #fff; font-size: 24px; font-weight: 800;
     }
-    .tbtn.sword { width: 82px; background: rgba(255,159,28,0.88); color: #1b0d24; font-size: 14px; }
+    .tbtn.sword { width: 86px; background: linear-gradient(135deg, #ffd166, #ff9f1c); color: #1b0d24; font-size: 14px; }
     .gameover-banner {
       position: fixed; inset: 0; z-index: 40; display: none;
       flex-direction: column; align-items: center; justify-content: center; gap: 14px;
-      background: radial-gradient(circle, rgba(160,12,48,0.82), rgba(10,4,18,0.94));
+      background: radial-gradient(circle, rgba(180,15,56,0.86), rgba(10,4,18,0.95));
       animation: goPop 0.25s ease-out;
     }
     .gameover-banner.show { display: flex; }
     .gameover-banner h1 { font-size: clamp(38px, 8vw, 72px); letter-spacing: 3px; color: #ffd166; text-shadow: 0 6px 0 #7a0826; }
     @keyframes goPop { from { transform: scale(0.75); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-    .small { font-size: 12px; opacity: 0.85; }
+    .small { font-size: 12px; opacity: 0.88; }
   </style>
 </head>
 <body>
@@ -110,8 +114,9 @@
 
   <div class="overlay open" id="menuOverlay">
     <div class="card">
+      <div class="tent-bar"></div>
       <h1>🎪 Circo Rítmico</h1>
-      <p class="small">Plataformero rítmico sin checkpoints, con plataformas aisladas de 2.0 s, vientos, aros de impulso y guardado automático.</p>
+      <p class="small">Sin checkpoints · Plataformas aisladas (2.0 s) · Vientos y aros · Dragón 500 HP · Autosave PWA</p>
       <div class="row" style="margin:12px 0;">
         <button class="btn primary" id="openLevels">🎮 6 Niveles</button>
         <button class="btn ok" id="startEndless">♾️ Modo Infinito</button>
@@ -123,6 +128,7 @@
 
   <div class="overlay" id="levelsOverlay">
     <div class="card">
+      <div class="tent-bar"></div>
       <div class="row" style="justify-content:space-between;">
         <h2>Campaña — 6 Niveles</h2>
         <button class="btn" data-close="levelsOverlay">✕</button>
@@ -133,6 +139,7 @@
 
   <div class="overlay" id="shopOverlay">
     <div class="card">
+      <div class="tent-bar"></div>
       <div class="row" style="justify-content:space-between;">
         <h2>🎭 Tienda de Skins (8)</h2>
         <button class="btn" data-close="shopOverlay">✕</button>
@@ -143,6 +150,7 @@
 
   <div class="overlay" id="raceOverlay">
     <div class="card">
+      <div class="tent-bar"></div>
       <div class="row" style="justify-content:space-between;">
         <h2>🏁 Carrera 8 Jugadores — Meta 1000 m</h2>
         <button class="btn" data-close="raceOverlay">✕</button>
@@ -159,6 +167,7 @@
 
   <div class="overlay" id="adminOverlay">
     <div class="card">
+      <div class="tent-bar"></div>
       <div class="row" style="justify-content:space-between;">
         <h2>🔒 Panel Administrador</h2>
         <button class="btn" data-close="adminOverlay">✕</button>
@@ -224,19 +233,13 @@
   ];
 
   const defaultSave = () => ({
-    stars: 0,
-    unlockedLevel: 1,
-    ownedSkins: ['payaso'],
-    equippedSkin: 'payaso',
-    adminUnlocked: false
+    stars: 0, unlockedLevel: 1, ownedSkins: ['payaso'], equippedSkin: 'payaso', adminUnlocked: false
   });
 
   function loadSave() {
     let raw = null;
     try { raw = localStorage.getItem(SAVE_KEY); } catch (_) {}
-    if (!raw && typeof window.name === 'string' && window.name.startsWith('CR_SAVE:')) {
-      raw = window.name.slice(8);
-    }
+    if (!raw && typeof window.name === 'string' && window.name.startsWith('CR_SAVE:')) raw = window.name.slice(8);
     if (!raw) {
       const m = document.cookie.split('; ').find(r => r.startsWith(COOKIE_KEY));
       if (m) { try { raw = decodeURIComponent(m.slice(COOKIE_KEY.length)); } catch (_) {} }
@@ -266,7 +269,6 @@
   document.addEventListener('visibilitychange', () => { if (document.hidden) persistSave(); });
   window.addEventListener('pagehide', persistSave);
 
-  // Audio seguro
   let audioCtx = null, soundOn = true;
   function beep(freq = 440, dur = 0.08, type = 'sine') {
     if (!soundOn) return;
@@ -274,8 +276,7 @@
       audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
       const o = audioCtx.createOscillator();
       const g = audioCtx.createGain();
-      o.type = type; o.frequency.value = freq;
-      g.gain.value = 0.05;
+      o.type = type; o.frequency.value = freq; g.gain.value = 0.05;
       o.connect(g); g.connect(audioCtx.destination);
       o.start(); o.stop(audioCtx.currentTime + dur);
     } catch (_) {}
@@ -292,61 +293,32 @@
   resize();
   window.addEventListener('resize', resize);
 
+  const bgLights = Array.from({ length: 18 }, (_, i) => ({
+    x: i * 95, y: 40 + (i % 3) * 36, r: 4 + (i % 3) * 2, c: ['#ffd166', '#ff3b7f', '#4cc9f0', '#38e59d'][i % 4]
+  }));
+
   const state = {
-    mode: 'menu', // menu | campaign | endless | race
-    level: 1,
-    godMode: false,
-    dead: false,
-    shake: 0,
-    flash: 0,
-    camX: 0,
-    distance: 0,
-    raceGoal: 1000,
-    raceDiff: 'normal',
-    nextBossMeter: 200,
-    boss: null, // { hp, maxHp, x, y, tiredTimer, attackTimer, dir }
+    mode: 'menu', level: 1, godMode: false, dead: false, shake: 0, flash: 0,
+    camX: 0, distance: 0, raceGoal: 1000, raceDiff: 'normal', nextBossMeter: 200,
+    boss: null,
     player: { x: 100, y: 200, vx: 0, vy: 0, w: 34, h: 42, onGround: false, swordCd: 0, swordAnim: 0, boostTimer: 0 },
-    platforms: [],
-    winds: [],
-    hoops: [],
-    projectiles: [],
-    particles: [],
-    bots: [],
+    platforms: [], winds: [], hoops: [], projectiles: [], particles: [], bots: [],
     keys: { left: false, right: false, jump: false }
   };
 
-  function makeChunk(startX, count, lengthMeters = 3200, isRace = false) {
-    const plats = [];
-    const winds = [];
-    const hoops = [];
-    let x = 0;
-    const baseY = 360;
-    let lastKind = 'solid';
+  function makeChunk(lengthMeters = 3200, isRace = false) {
+    const plats = [], winds = [], hoops = [];
+    let x = 0, lastKind = 'solid';
     while (x < lengthMeters) {
       const w = 150 + ((x * 37) % 120);
-      const y = baseY + Math.sin(x * 0.012) * 55;
+      const y = 360 + Math.sin(x * 0.012) * 55;
       let kind = 'solid';
-      if (x > 260 && (x % 640 < 140) && lastKind !== 'beat') {
-        kind = 'beat'; // Aislada: nunca dos seguidas
-      } else if (x > 400 && (x % 920 < 160)) {
-        kind = 'moveH';
-      } else if (x > 550 && (x % 1200 < 160)) {
-        kind = 'moveV';
-      }
-      plats.push({
-        id: plats.length,
-        x, y, baseY: y, w, h: 22, kind,
-        phase: x * 0.01,
-        state: 'ok', // ok | warning | gone
-        timer: 0,
-        prevX: x, prevY: y
-      });
-      if (x > 350 && x % 1100 < 120) {
-        winds.push({ x: x + 40, y: y - 160, w: 68, h: 160 });
-      }
-      if (x > 500 && x % 1450 < 120) {
-        hoops.push({ x: x + 70, y: y - 78, r: 24, used: false });
-      }
+      if (x > 260 && (x % 640 < 140) && lastKind !== 'beat') kind = 'beat';
+      else if (x > 400 && (x % 920 < 160)) kind = 'moveH';
+      else if (x > 550 && (x % 1200 < 160)) kind = 'moveV';
+      plats.push({ x, y, baseY: y, w, h: 22, kind, phase: x * 0.01, state: 'ok', timer: 0, prevX: x, prevY: y });
+      if (x > 350 && x % 1100 < 120) winds.push({ x: x + 40, y: y - 160, w: 68, h: 160 });
+      if (x > 500 && x % 1450 < 120) hoops.push({ x: x + 70, y: y - 78, r: 24, used: false });
       lastKind = kind;
       x += w + (isRace ? 75 : 95);
     }
@@ -354,55 +326,37 @@
   }
 
   function clearDeath() {
-    state.dead = false;
-    state.shake = 0;
-    state.flash = 0;
+    state.dead = false; state.shake = 0; state.flash = 0;
     document.getElementById('gameOverBanner').classList.remove('show');
   }
 
   function triggerGameOver(reason) {
     if (state.godMode || state.dead) return;
-    state.dead = true;
-    state.shake = 16;
-    state.flash = 0.65;
-    state.projectiles = [];
+    state.dead = true; state.shake = 16; state.flash = 0.65; state.projectiles = [];
     beep(150, 0.25, 'sawtooth');
     document.getElementById('gameOverReason').textContent = reason || 'Sin checkpoints — reinicia desde el inicio.';
     document.getElementById('gameOverBanner').classList.add('show');
   }
 
   function startCampaignLevel(lv) {
-    clearDeath();
-    state.mode = 'campaign';
-    state.level = lv;
-    state.camX = 0;
-    state.distance = 0;
-    state.projectiles = [];
-    state.particles = [];
-    state.bots = [];
+    clearDeath(); state.mode = 'campaign'; state.level = lv; state.camX = 0; state.distance = 0;
+    state.projectiles = []; state.particles = []; state.bots = [];
     state.player = { x: 80, y: 240, vx: 0, vy: 0, w: 34, h: 42, onGround: false, swordCd: 0, swordAnim: 0, boostTimer: 0 };
-
     if (lv === 6) {
-      // Arena cerrada contra Dragón de 500 HP (sin meta)
       const viewW = window.innerWidth;
       state.platforms = [
         { x: 0, y: 400, baseY: 400, w: Math.max(920, viewW), h: 36, kind: 'solid', state: 'ok', timer: 0, prevX: 0, prevY: 400 },
         { x: 220, y: 300, baseY: 300, w: 150, h: 18, kind: 'solid', state: 'ok', timer: 0, prevX: 0, prevY: 0 },
         { x: 520, y: 300, baseY: 300, w: 150, h: 18, kind: 'solid', state: 'ok', timer: 0, prevX: 0, prevY: 0 }
       ];
-      state.winds = [];
-      state.hoops = [];
+      state.winds = []; state.hoops = [];
       state.boss = { hp: 500, maxHp: 500, x: Math.min(720, viewW - 140), y: 150, tiredTimer: 0, attackTimer: 1.2, shotsFired: 0, dir: -1 };
       document.getElementById('tSword').style.display = 'inline-block';
     } else {
-      state.boss = null;
-      document.getElementById('tSword').style.display = 'none';
-      const ch = makeChunk(0, 0, 2200 + lv * 450, false);
-      state.platforms = ch.plats;
-      state.winds = ch.winds;
-      state.hoops = ch.hoops;
+      state.boss = null; document.getElementById('tSword').style.display = 'none';
+      const ch = makeChunk(2200 + lv * 450, false);
+      state.platforms = ch.plats; state.winds = ch.winds; state.hoops = ch.hoops;
     }
-
     closeOverlays();
     document.getElementById('touchControls').classList.add('active');
     document.getElementById('btnMenu').style.display = 'inline-block';
@@ -410,20 +364,12 @@
   }
 
   function startEndless(jumpToBoss = false) {
-    clearDeath();
-    state.mode = 'endless';
-    state.boss = null;
-    state.camX = 0;
-    state.distance = jumpToBoss ? 200 : 0;
-    state.nextBossMeter = jumpToBoss ? 200 : 200;
-    state.projectiles = [];
-    state.particles = [];
-    state.bots = [];
+    clearDeath(); state.mode = 'endless'; state.boss = null; state.camX = 0;
+    state.distance = jumpToBoss ? 200 : 0; state.nextBossMeter = jumpToBoss ? 200 : 200;
+    state.projectiles = []; state.particles = []; state.bots = [];
     state.player = { x: 80, y: 240, vx: 0, vy: 0, w: 34, h: 42, onGround: false, swordCd: 0, swordAnim: 0, boostTimer: 0 };
-    const ch = makeChunk(0, 0, 6000, false);
-    state.platforms = ch.plats;
-    state.winds = ch.winds;
-    state.hoops = ch.hoops;
+    const ch = makeChunk(6000, false);
+    state.platforms = ch.plats; state.winds = ch.winds; state.hoops = ch.hoops;
     document.getElementById('tSword').style.display = 'none';
     closeOverlays();
     document.getElementById('touchControls').classList.add('active');
@@ -432,59 +378,38 @@
   }
 
   function startRace(diff) {
-    clearDeath();
-    state.mode = 'race';
-    state.raceDiff = diff;
-    state.boss = null;
-    state.camX = 0;
-    state.distance = 0;
-    state.projectiles = [];
-    state.particles = [];
+    clearDeath(); state.mode = 'race'; state.raceDiff = diff; state.boss = null; state.camX = 0; state.distance = 0;
+    state.projectiles = []; state.particles = [];
     state.player = { x: 80, y: 240, vx: 0, vy: 0, w: 34, h: 42, onGround: false, swordCd: 0, swordAnim: 0, boostTimer: 0 };
-    const ch = makeChunk(0, 0, 9500, true);
-    state.platforms = ch.plats;
-    state.winds = ch.winds;
-    state.hoops = ch.hoops;
-
+    const ch = makeChunk(9500, true);
+    state.platforms = ch.plats; state.winds = ch.winds; state.hoops = ch.hoops;
     const speedMap = { easy: 185, normal: 245, hard: 300, impossible: 355 };
     const baseSpd = speedMap[diff] || 245;
-    const names = ['Luna', 'Toby', 'Zoe', 'Roko', 'Nora', 'Kiko', 'Rex'];
-    state.bots = names.map((name, i) => ({
-      name,
-      skin: SKINS[(i + 1) % SKINS.length],
-      dist: 0,
-      spd: baseSpd * (0.9 + (i % 4) * 0.05),
-      phase: i * 1.1
+    state.bots = ['Luna', 'Toby', 'Zoe', 'Roko', 'Nora', 'Kiko', 'Rex'].map((name, i) => ({
+      name, dist: 0, spd: baseSpd * (0.9 + (i % 4) * 0.05), phase: i * 1.1
     }));
-
     document.getElementById('tSword').style.display = 'none';
     closeOverlays();
     document.getElementById('touchControls').classList.add('active');
     document.getElementById('btnMenu').style.display = 'inline-block';
-    const offline = !navigator.onLine;
-    document.getElementById('hudMode').textContent = offline ? `Carrera Bots (${diff})` : `Carrera (${diff})`;
+    document.getElementById('hudMode').textContent = !navigator.onLine ? `Carrera Bots (${diff})` : `Carrera (${diff})`;
   }
 
   function useSword() {
     const p = state.player;
     if (p.swordCd > 0 || state.dead) return;
-    p.swordCd = 0.45;
-    p.swordAnim = 0.25;
-    beep(680, 0.07, 'triangle');
+    p.swordCd = 0.45; p.swordAnim = 0.25; beep(680, 0.07, 'triangle');
     if (state.mode === 'campaign' && state.level === 6 && state.boss) {
       const b = state.boss;
-      const dist = Math.hypot((b.x + 40) - (p.x + p.w), (b.y + 40) - (p.y + p.h * 0.5));
-      if (b.tiredTimer > 0 && dist < 210) {
+      if (b.tiredTimer > 0 && Math.hypot((b.x + 40) - (p.x + p.w), (b.y + 40) - (p.y + p.h * 0.5)) < 210) {
         b.hp = Math.max(0, b.hp - 20);
         b.tiredTimer = Math.max(0, b.tiredTimer - 0.6);
         spawnParticles(b.x + 30, b.y + 30, '#ffd166', 14);
         beep(220, 0.14, 'square');
         if (b.hp <= 0) {
-          save.stars += 25;
-          save.unlockedLevel = Math.max(save.unlockedLevel, 6);
-          persistSave();
-          updateHUD();
-          alert('¡Derrotaste al Dragón (500 HP)! Ganaste +25 ⭐');
+          save.stars += 25; save.unlockedLevel = Math.max(save.unlockedLevel, 6);
+          persistSave(); updateHUD();
+          alert('¡Derrotaste al Dragón (500 HP)! +25 ⭐');
           goMenu();
         }
       }
@@ -504,81 +429,47 @@
       if (saveTimerFlash <= 0) document.getElementById('hudSave').textContent = '💾 Auto';
     }
     if (state.mode === 'menu' || state.dead) return;
-
     const p = state.player;
     p.swordCd = Math.max(0, p.swordCd - dt);
     p.swordAnim = Math.max(0, p.swordAnim - dt);
     p.boostTimer = Math.max(0, p.boostTimer - dt);
 
     const moveDir = (state.keys.right ? 1 : 0) - (state.keys.left ? 1 : 0);
-    const maxSpd = p.boostTimer > 0 ? 440 : 280;
-    p.vx = moveDir * maxSpd;
-    if (state.keys.jump && p.onGround) {
-      p.vy = -560;
-      p.onGround = false;
-      beep(520, 0.08, 'sine');
-    }
+    p.vx = moveDir * (p.boostTimer > 0 ? 440 : 280);
+    if (state.keys.jump && p.onGround) { p.vy = -560; p.onGround = false; beep(520, 0.08, 'sine'); }
 
-    // Vientos
     for (let i = 0; i < state.winds.length; i++) {
       const w = state.winds[i];
       if (Math.abs(w.x - p.x) > 500) continue;
-      if (p.x + p.w > w.x && p.x < w.x + w.w && p.y + p.h > w.y && p.y < w.y + w.h) {
-        p.vy -= 920 * dt;
-      }
+      if (p.x + p.w > w.x && p.x < w.x + w.w && p.y + p.h > w.y && p.y < w.y + w.h) p.vy -= 920 * dt;
     }
-
-    // Aros de impulso
     for (let i = 0; i < state.hoops.length; i++) {
       const h = state.hoops[i];
       if (h.used || Math.abs(h.x - p.x) > 300) continue;
       if (Math.hypot(h.x - (p.x + p.w * 0.5), h.y - (p.y + p.h * 0.5)) < h.r + 22) {
-        h.used = true;
-        p.boostTimer = 1.6;
-        p.vx = 430;
-        spawnParticles(h.x, h.y, '#ffd166', 12);
-        beep(790, 0.12, 'triangle');
+        h.used = true; p.boostTimer = 1.6; p.vx = 430;
+        spawnParticles(h.x, h.y, '#ffd166', 12); beep(790, 0.12, 'triangle');
       }
     }
 
     p.vy = Math.min(820, p.vy + 1350 * dt);
-    p.x += p.vx * dt;
-    p.y += p.vy * dt;
-
-    // Plataformas
+    p.x += p.vx * dt; p.y += p.vy * dt;
     p.onGround = false;
-    const viewH = window.innerHeight;
+
     for (let i = 0; i < state.platforms.length; i++) {
       const pl = state.platforms[i];
       pl.prevX = pl.x; pl.prevY = pl.y;
-      if (pl.kind === 'moveH') {
-        pl.phase += dt * 1.4;
-        pl.x += Math.cos(pl.phase) * 55 * dt;
-      } else if (pl.kind === 'moveV') {
-        pl.phase += dt * 1.6;
-        pl.y = pl.baseY + Math.sin(pl.phase) * 48;
-      }
+      if (pl.kind === 'moveH') { pl.phase += dt * 1.4; pl.x += Math.cos(pl.phase) * 55 * dt; }
+      else if (pl.kind === 'moveV') { pl.phase += dt * 1.6; pl.y = pl.baseY + Math.sin(pl.phase) * 48; }
       if (pl.kind === 'beat') {
-        if (pl.state === 'warning') {
-          pl.timer -= dt;
-          if (pl.timer <= 0) { pl.state = 'gone'; pl.timer = 2.5; }
-        } else if (pl.state === 'gone') {
-          pl.timer -= dt;
-          if (pl.timer <= 0) { pl.state = 'ok'; }
-        }
+        if (pl.state === 'warning') { pl.timer -= dt; if (pl.timer <= 0) { pl.state = 'gone'; pl.timer = 2.5; } }
+        else if (pl.state === 'gone') { pl.timer -= dt; if (pl.timer <= 0) pl.state = 'ok'; }
       }
-      if (pl.state === 'gone') continue;
-      if (Math.abs(pl.x - p.x) > 650) continue;
-
+      if (pl.state === 'gone' || Math.abs(pl.x - p.x) > 650) continue;
       if (p.vy >= 0 && p.x + p.w > pl.x && p.x < pl.x + pl.w && p.y + p.h >= pl.y && p.y + p.h <= pl.y + pl.h + 18) {
-        p.y = pl.y - p.h;
-        p.vy = 0;
-        p.onGround = true;
+        p.y = pl.y - p.h; p.vy = 0; p.onGround = true;
         if (pl.kind === 'moveH') p.x += (pl.x - pl.prevX);
-        if (pl.kind === 'beat' && pl.state === 'ok') {
-          pl.state = 'warning';
-          pl.timer = 2.0; // 2.0 s antes de desaparecer
-        }
+        if (pl.kind === 'beat' && pl.state === 'ok') { pl.state = 'warning'; pl.timer = 2.0; }
       }
     }
 
@@ -590,63 +481,37 @@
       state.distance = Math.floor(p.x / 8);
     }
 
-    // Proyectiles
     for (let i = state.projectiles.length - 1; i >= 0; i--) {
       const pr = state.projectiles[i];
-      pr.x += pr.vx * dt;
-      pr.y += pr.vy * dt;
-      pr.life -= dt;
+      pr.x += pr.vx * dt; pr.y += pr.vy * dt; pr.life -= dt;
       if (Math.hypot(pr.x - (p.x + p.w * 0.5), pr.y - (p.y + p.h * 0.5)) < pr.r + 16) {
-        triggerGameOver('¡Te alcanzó una bola de fuego del Dragón!');
-        return;
+        triggerGameOver('¡Te alcanzó una bola de fuego del Dragón!'); return;
       }
       if (pr.life <= 0) state.projectiles.splice(i, 1);
     }
+    if (p.y > window.innerHeight + 140) { triggerGameOver('Caíste fuera de la pista.'); return; }
 
-    // Caída
-    if (p.y > viewH + 140) {
-      triggerGameOver('Caíste fuera de la pista.');
-      return;
-    }
-
-    // Partículas
     for (let i = state.particles.length - 1; i >= 0; i--) {
       const pt = state.particles[i];
       pt.x += pt.vx * dt; pt.y += pt.vy * dt; pt.life -= dt;
       if (pt.life <= 0) state.particles.splice(i, 1);
     }
 
-    // Modo Infinito jefe cada 200 m
     if (state.mode === 'endless' && state.distance >= state.nextBossMeter) {
-      state.nextBossMeter += 200;
-      save.stars += 15;
-      persistSave();
-      updateHUD();
-      spawnParticles(p.x, p.y - 30, '#38e59d', 16);
-      beep(880, 0.2, 'triangle');
+      state.nextBossMeter += 200; save.stars += 15; persistSave(); updateHUD();
+      spawnParticles(p.x, p.y - 30, '#38e59d', 16); beep(880, 0.2, 'triangle');
     }
-
-    // Meta campaña (niveles 1-5)
     if (state.mode === 'campaign' && state.level < 6 && state.distance >= 320 + state.level * 55) {
-      save.stars += 10;
-      save.unlockedLevel = Math.max(save.unlockedLevel, Math.min(6, state.level + 1));
-      persistSave();
-      updateHUD();
-      alert(`¡Nivel ${state.level} completado! +10 ⭐`);
-      goMenu();
+      save.stars += 10; save.unlockedLevel = Math.max(save.unlockedLevel, Math.min(6, state.level + 1));
+      persistSave(); updateHUD(); alert(`¡Nivel ${state.level} completado! +10 ⭐`); goMenu();
     }
-
-    // Carrera 8 jugadores (1000 m)
     if (state.mode === 'race') {
       for (let i = 0; i < state.bots.length; i++) {
-        const b = state.bots[i];
-        b.phase += dt;
-        const jitter = Math.sin(b.phase * 1.7) * 28;
-        b.dist = Math.min(state.raceGoal, b.dist + Math.max(90, (b.spd + jitter) * dt * 0.14));
+        const b = state.bots[i]; b.phase += dt;
+        b.dist = Math.min(state.raceGoal, b.dist + Math.max(90, (b.spd + Math.sin(b.phase * 1.7) * 28) * dt * 0.14));
       }
       if (state.distance >= state.raceGoal) {
-        const ahead = state.bots.filter(b => b.dist > state.distance).length;
-        const rank = ahead + 1;
+        const rank = state.bots.filter(b => b.dist > state.distance).length + 1;
         if (rank === 1) { save.stars += 10; persistSave(); updateHUD(); }
         alert(`¡Carrera terminada (1000 m)! Quedaste ${rank}.º / 8` + (rank === 1 ? ' · ¡Ganaste +10 ⭐!' : ''));
         goMenu();
@@ -655,150 +520,113 @@
   }
 
   function updateDragonBoss(dt) {
-    const b = state.boss;
-    if (!b) return;
+    const b = state.boss; if (!b) return;
     const p = state.player;
-    if (b.tiredTimer > 0) {
-      b.tiredTimer -= dt;
-      b.y += (320 - b.y) * 4 * dt; // Baja cansado para recibir espada
-      return;
-    }
+    if (b.tiredTimer > 0) { b.tiredTimer -= dt; b.y += (320 - b.y) * 4 * dt; return; }
     b.y += (140 - b.y) * 3 * dt;
     b.x += b.dir * 120 * dt;
     if (b.x < 180) b.dir = 1;
     if (b.x > window.innerWidth - 150) b.dir = -1;
-
     b.attackTimer -= dt;
     if (b.attackTimer <= 0 && state.projectiles.length < 18) {
       const ang = Math.atan2((p.y + 20) - (b.y + 35), (p.x + 15) - (b.x + 20));
       state.projectiles.push({ x: b.x + 20, y: b.y + 35, vx: Math.cos(ang) * 270, vy: Math.sin(ang) * 270, r: 13, life: 4.2 });
       b.shotsFired++;
-      if (b.shotsFired >= 14) {
-        b.shotsFired = 0;
-        b.tiredTimer = 4.5; // Momento de golpear con espada (-20)
-        b.attackTimer = 1.6;
-      } else {
-        b.attackTimer = 0.42;
-      }
+      if (b.shotsFired >= 14) { b.shotsFired = 0; b.tiredTimer = 4.5; b.attackTimer = 1.6; }
+      else b.attackTimer = 0.42;
     }
   }
 
   function draw() {
     const w = window.innerWidth, h = window.innerHeight;
     ctx.clearRect(0, 0, w, h);
-
     ctx.save();
-    if (state.shake > 0) {
-      state.shake = Math.max(0, state.shake - 1.2);
-      ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake);
+    if (state.shake > 0) { state.shake = Math.max(0, state.shake - 1.2); ctx.translate((Math.random() - 0.5) * state.shake, (Math.random() - 0.5) * state.shake); }
+
+    const grad = ctx.createLinearGradient(0, 0, 0, h);
+    grad.addColorStop(0, '#140529'); grad.addColorStop(0.6, '#2d0c4e'); grad.addColorStop(1, '#120521');
+    ctx.fillStyle = grad; ctx.fillRect(0, 0, w, h);
+
+    // Guirnalda de circo
+    const t = performance.now() * 0.004;
+    for (let i = 0; i < bgLights.length; i++) {
+      const l = bgLights[i];
+      const lx = ((l.x - state.camX * 0.25) % (w + 120) + (w + 120)) % (w + 120) - 60;
+      ctx.fillStyle = l.c;
+      ctx.beginPath(); ctx.arc(lx, l.y + Math.sin(t + i) * 4, l.r, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Fondo
-    const grad = ctx.createLinearGradient(0, 0, 0, h);
-    grad.addColorStop(0, '#160a2e');
-    grad.addColorStop(1, '#3b125c');
-    ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, w, h);
+    ctx.save(); ctx.translate(-state.camX, 0);
 
-    ctx.save();
-    ctx.translate(-state.camX, 0);
-
-    // Vientos
     for (let i = 0; i < state.winds.length; i++) {
       const vw = state.winds[i];
       if (vw.x + vw.w < state.camX - 100 || vw.x > state.camX + w + 100) continue;
-      ctx.fillStyle = 'rgba(130, 220, 255, 0.16)';
-      ctx.fillRect(vw.x, vw.y, vw.w, vw.h);
+      ctx.fillStyle = 'rgba(130, 220, 255, 0.18)'; ctx.fillRect(vw.x, vw.y, vw.w, vw.h);
     }
-
-    // Aros
     for (let i = 0; i < state.hoops.length; i++) {
       const hp = state.hoops[i];
       if (hp.used || hp.x < state.camX - 100 || hp.x > state.camX + w + 100) continue;
-      ctx.strokeStyle = '#ffd166';
-      ctx.lineWidth = 5;
+      ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 6;
       ctx.beginPath(); ctx.arc(hp.x, hp.y, hp.r, 0, Math.PI * 2); ctx.stroke();
     }
-
-    // Plataformas
     for (let i = 0; i < state.platforms.length; i++) {
       const pl = state.platforms[i];
-      if (pl.state === 'gone') continue;
-      if (pl.x + pl.w < state.camX - 120 || pl.x > state.camX + w + 120) continue;
+      if (pl.state === 'gone' || pl.x + pl.w < state.camX - 120 || pl.x > state.camX + w + 120) continue;
       ctx.fillStyle = pl.kind === 'beat' ? (pl.state === 'warning' ? '#ff595e' : '#ff9f1c') :
-                      pl.kind.startsWith('move') ? '#4cc9f0' : '#7b2cbf';
+                      pl.kind.startsWith('move') ? '#4cc9f0' : '#ff3b7f';
       ctx.fillRect(pl.x, pl.y, pl.w, pl.h);
+      ctx.fillStyle = 'rgba(255,255,255,0.28)'; ctx.fillRect(pl.x, pl.y, pl.w, 5);
       if (pl.kind === 'beat' && pl.state === 'warning') {
-        const pct = Math.max(0, pl.timer / 2.0);
-        ctx.fillStyle = '#ffd166';
-        ctx.fillRect(pl.x, pl.y - 7, pl.w * pct, 5);
+        ctx.fillStyle = '#ffd166'; ctx.fillRect(pl.x, pl.y - 7, pl.w * Math.max(0, pl.timer / 2.0), 5);
       }
     }
 
-    // Jugador
     const sk = SKINS.find(s => s.id === save.equippedSkin) || SKINS[0];
     const p = state.player;
-    ctx.fillStyle = sk.color;
-    ctx.fillRect(p.x, p.y, p.w, p.h);
-    ctx.fillStyle = sk.hat;
-    ctx.fillRect(p.x + 2, p.y - 8, p.w - 4, 10);
+    ctx.fillStyle = sk.color; ctx.fillRect(p.x, p.y, p.w, p.h);
+    ctx.fillStyle = '#fff'; ctx.fillRect(p.x + 7, p.y + 8, 6, 6); ctx.fillRect(p.x + 21, p.y + 8, 6, 6);
+    ctx.fillStyle = sk.hat; ctx.fillRect(p.x + 2, p.y - 10, p.w - 4, 12);
 
-    // Espada en Nivel 6
     if (state.mode === 'campaign' && state.level === 6) {
-      const reach = p.swordAnim > 0 ? 78 : 42;
-      ctx.strokeStyle = '#ffd166';
-      ctx.lineWidth = 6;
-      ctx.beginPath();
-      ctx.moveTo(p.x + p.w, p.y + 18);
-      ctx.lineTo(p.x + p.w + reach, p.y + 18 - (p.swordAnim > 0 ? 14 : 0));
-      ctx.stroke();
+      const reach = p.swordAnim > 0 ? 82 : 44;
+      ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 7;
+      ctx.beginPath(); ctx.moveTo(p.x + p.w, p.y + 18);
+      ctx.lineTo(p.x + p.w + reach, p.y + 18 - (p.swordAnim > 0 ? 16 : 0)); ctx.stroke();
     }
 
-    // Dragón Jefe (500 HP)
     if (state.boss) {
       const b = state.boss;
       ctx.fillStyle = b.tiredTimer > 0 ? '#8d99ae' : '#e63946';
-      ctx.beginPath(); ctx.arc(b.x + 36, b.y + 36, 38, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(b.x + 36, b.y + 36, 40, 0, Math.PI * 2); ctx.fill();
       ctx.fillStyle = '#ffd166';
-      ctx.fillRect(b.x + 12, b.y - 10, 12, 16);
-      ctx.fillRect(b.x + 48, b.y - 10, 12, 16);
+      ctx.fillRect(b.x + 10, b.y - 12, 12, 18); ctx.fillRect(b.x + 48, b.y - 12, 12, 18);
+      ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(b.x + 24, b.y + 30, 6, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Proyectiles
     for (let i = 0; i < state.projectiles.length; i++) {
       const pr = state.projectiles[i];
-      ctx.fillStyle = '#ff6b00';
-      ctx.beginPath(); ctx.arc(pr.x, pr.y, pr.r, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#ff6b00'; ctx.beginPath(); ctx.arc(pr.x, pr.y, pr.r, 0, Math.PI * 2); ctx.fill();
     }
-
-    // Partículas
     for (let i = 0; i < state.particles.length; i++) {
       const pt = state.particles[i];
-      ctx.fillStyle = pt.color;
-      ctx.fillRect(pt.x, pt.y, 7, 7);
+      ctx.fillStyle = pt.color; ctx.fillRect(pt.x, pt.y, 7, 7);
     }
-
     ctx.restore();
 
-    // HUD de Dragón / Carrera
     if (state.boss) {
-      const b = state.boss;
-      const bw = Math.min(420, w - 40);
-      const bx = (w - bw) * 0.5;
-      ctx.fillStyle = 'rgba(0,0,0,0.55)'; ctx.fillRect(bx, 54, bw, 20);
-      ctx.fillStyle = '#ff3b7f'; ctx.fillRect(bx, 54, bw * (b.hp / b.maxHp), 20);
+      const b = state.boss, bw = Math.min(420, w - 40), bx = (w - bw) * 0.5;
+      ctx.fillStyle = 'rgba(0,0,0,0.6)'; ctx.fillRect(bx, 54, bw, 22);
+      ctx.fillStyle = '#ff3b7f'; ctx.fillRect(bx, 54, bw * (b.hp / b.maxHp), 22);
       ctx.fillStyle = '#fff'; ctx.font = 'bold 13px sans-serif';
-      ctx.fillText(`🐉 Dragón ${b.hp} / ${b.maxHp} HP ${b.tiredTimer > 0 ? '· 💫 CANSADO (¡Golpea!)' : ''}`, bx + 10, 69);
+      ctx.fillText(`🐉 Dragón ${b.hp} / ${b.maxHp} HP ${b.tiredTimer > 0 ? '· 💫 CANSADO (¡Golpea!)' : ''}`, bx + 10, 70);
     }
     if (state.mode === 'race') {
       const ahead = state.bots.filter(b => b.dist > state.distance).length;
       ctx.fillStyle = '#fff'; ctx.font = 'bold 15px sans-serif';
       ctx.fillText(`🏁 ${state.distance} / ${state.raceGoal} m · Posición ${ahead + 1}/8`, 16, 68);
     }
-
     if (state.flash > 0) {
-      ctx.fillStyle = `rgba(255, 40, 70, ${state.flash * 0.45})`;
-      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = `rgba(255, 40, 70, ${state.flash * 0.45})`; ctx.fillRect(0, 0, w, h);
       state.flash = Math.max(0, state.flash - 0.04);
     }
     ctx.restore();
@@ -813,81 +641,55 @@
   }
   requestAnimationFrame(loop);
 
-  // UI helpers
   function updateHUD() {
     document.getElementById('hudStars').textContent = `⭐ ${save.stars}`;
     document.getElementById('netStatus').textContent = navigator.onLine
-      ? 'Estado de red: Conectado (PWA lista para instalar desde Chrome).'
-      : 'Estado de red: Sin conexión — Modo Carrera usa bots automáticamente.';
+      ? 'Estado de red: Conectado · PWA lista en /Jumper1/'
+      : 'Sin conexión: Carrera automática contra 7 bots.';
   }
-  function closeOverlays() {
-    document.querySelectorAll('.overlay').forEach(o => o.classList.remove('open'));
-  }
+  function closeOverlays() { document.querySelectorAll('.overlay').forEach(o => o.classList.remove('open')); }
   function goMenu() {
-    clearDeath();
-    state.mode = 'menu';
-    state.boss = null;
+    clearDeath(); state.mode = 'menu'; state.boss = null;
     document.getElementById('touchControls').classList.remove('active');
     document.getElementById('btnMenu').style.display = 'none';
     document.getElementById('hudMode').textContent = 'Menú';
     document.getElementById('menuOverlay').classList.add('open');
     updateHUD();
   }
-
   function renderLevels() {
-    const g = document.getElementById('levelsGrid');
-    g.innerHTML = '';
+    const g = document.getElementById('levelsGrid'); g.innerHTML = '';
     for (let i = 1; i <= 6; i++) {
       const unlocked = i <= save.unlockedLevel || save.adminUnlocked;
-      const d = document.createElement('div');
-      d.className = 'tile';
+      const d = document.createElement('div'); d.className = 'tile';
       d.innerHTML = `<strong>${i === 6 ? 'Nivel 6 · Dragón' : `Nivel ${i}`}</strong><span class="small">${unlocked ? 'Listo' : 'Bloqueado'}</span>`;
-      const b = document.createElement('button');
-      b.className = 'btn primary';
-      b.textContent = 'Jugar';
-      b.disabled = !unlocked;
-      b.onclick = () => startCampaignLevel(i);
-      d.appendChild(b);
-      g.appendChild(d);
+      const b = document.createElement('button'); b.className = 'btn primary'; b.textContent = 'Jugar'; b.disabled = !unlocked;
+      b.onclick = () => startCampaignLevel(i); d.appendChild(b); g.appendChild(d);
     }
   }
-
   function renderShop() {
-    const g = document.getElementById('shopGrid');
-    g.innerHTML = '';
+    const g = document.getElementById('shopGrid'); g.innerHTML = '';
     SKINS.forEach(sk => {
-      const owned = save.ownedSkins.includes(sk.id);
-      const eq = save.equippedSkin === sk.id;
-      const d = document.createElement('div');
-      d.className = 'tile';
+      const owned = save.ownedSkins.includes(sk.id), eq = save.equippedSkin === sk.id;
+      const d = document.createElement('div'); d.className = 'tile';
       d.innerHTML = `<div style="width:28px;height:28px;border-radius:8px;background:${sk.color};border:3px solid ${sk.hat}"></div><strong>${sk.name}</strong><span class="small">${owned ? (eq ? 'Equipada' : 'Comprada') : `${sk.cost} ⭐`}</span>`;
-      const b = document.createElement('button');
-      b.className = eq ? 'btn ok' : 'btn gold';
+      const b = document.createElement('button'); b.className = eq ? 'btn ok' : 'btn gold';
       b.textContent = eq ? 'Equipada' : (owned ? 'Equipar' : 'Comprar');
       b.onclick = () => {
-        if (owned) {
-          save.equippedSkin = sk.id; persistSave(); renderShop();
-        } else if (save.stars >= sk.cost) {
-          save.stars -= sk.cost; save.ownedSkins.push(sk.id); save.equippedSkin = sk.id;
-          persistSave(); updateHUD(); renderShop();
-        } else {
-          alert(`Te faltan ${sk.cost - save.stars} ⭐`);
-        }
+        if (owned) { save.equippedSkin = sk.id; persistSave(); renderShop(); }
+        else if (save.stars >= sk.cost) { save.stars -= sk.cost; save.ownedSkins.push(sk.id); save.equippedSkin = sk.id; persistSave(); updateHUD(); renderShop(); }
+        else alert(`Te faltan ${sk.cost - save.stars} ⭐`);
       };
-      d.appendChild(b);
-      g.appendChild(d);
+      d.appendChild(b); g.appendChild(d);
     });
   }
 
-  document.querySelectorAll('[data-close]').forEach(btn => {
-    btn.onclick = () => document.getElementById(btn.dataset.close).classList.remove('open');
-  });
+  document.querySelectorAll('[data-close]').forEach(btn => btn.onclick = () => document.getElementById(btn.dataset.close).classList.remove('open'));
   document.getElementById('openLevels').onclick = () => { renderLevels(); document.getElementById('levelsOverlay').classList.add('open'); };
   document.getElementById('btnShop').onclick = () => { renderShop(); document.getElementById('shopOverlay').classList.add('open'); };
   document.getElementById('openRaceLobby').onclick = () => {
     document.getElementById('raceNetHint').textContent = navigator.onLine
       ? 'Premio: +10 ⭐ al 1.er lugar (meta 1000 m).'
-      : 'Sin internet: carrera automática contra 7 bots (meta 1000 m, +10 ⭐ al 1.er lugar).';
+      : 'Sin internet: carrera automática contra 7 bots (meta 1000 m, +10 ⭐).';
     document.getElementById('raceOverlay').classList.add('open');
   };
   document.querySelectorAll('[data-diff]').forEach(b => b.onclick = () => startRace(b.dataset.diff));
@@ -899,52 +701,36 @@
     else if (state.mode === 'endless') startEndless(false);
     else if (state.mode === 'race') startRace(state.raceDiff);
   };
-  document.getElementById('btnSound').onclick = (e) => {
-    soundOn = !soundOn; e.target.textContent = soundOn ? '🔊 On' : '🔇 Off';
-  };
+  document.getElementById('btnSound').onclick = (e) => { soundOn = !soundOn; e.target.textContent = soundOn ? '🔊 On' : '🔇 Off'; };
 
-  // Admin VAX105
   document.getElementById('btnAdmin').onclick = () => {
     document.getElementById('adminLockBox').style.display = save.adminUnlocked ? 'none' : 'block';
     document.getElementById('adminTools').style.display = save.adminUnlocked ? 'block' : 'none';
     document.getElementById('adminOverlay').classList.add('open');
   };
   document.getElementById('btnUnlockAdmin').onclick = () => {
-    const val = document.getElementById('adminCodeInput').value.trim().toUpperCase();
-    if (val === 'VAX105') {
+    if (document.getElementById('adminCodeInput').value.trim().toUpperCase() === 'VAX105') {
       save.adminUnlocked = true; persistSave();
       document.getElementById('adminLockBox').style.display = 'none';
       document.getElementById('adminTools').style.display = 'block';
-    } else {
-      document.getElementById('adminMsg').textContent = 'Código incorrecto.';
-    }
+    } else document.getElementById('adminMsg').textContent = 'Código incorrecto.';
   };
   document.getElementById('admStars').onclick = () => { save.stars += 200; persistSave(); updateHUD(); };
   document.getElementById('admSkins').onclick = () => { save.ownedSkins = SKINS.map(s => s.id); persistSave(); };
-  document.getElementById('admGod').onclick = (e) => {
-    state.godMode = !state.godMode;
-    e.target.textContent = `Modo Dios: ${state.godMode ? 'ON' : 'OFF'}`;
-  };
-  document.getElementById('admReset').onclick = () => {
-    if (confirm('¿Reiniciar todo el progreso guardado?')) { save = defaultSave(); persistSave(); updateHUD(); }
-  };
+  document.getElementById('admGod').onclick = (e) => { state.godMode = !state.godMode; e.target.textContent = `Modo Dios: ${state.godMode ? 'ON' : 'OFF'}`; };
+  document.getElementById('admReset').onclick = () => { if (confirm('¿Reiniciar progreso?')) { save = defaultSave(); persistSave(); updateHUD(); } };
   document.getElementById('admLv1').onclick = () => startCampaignLevel(1);
   document.getElementById('admLv6').onclick = () => startCampaignLevel(6);
   document.getElementById('admBoss200').onclick = () => startEndless(true);
 
-  // Controles táctiles y teclado
   const bindHold = (id, key) => {
     const el = document.getElementById(id);
     const on = (e) => { e.preventDefault(); state.keys[key] = true; };
     const off = (e) => { e.preventDefault(); state.keys[key] = false; };
-    el.addEventListener('pointerdown', on);
-    el.addEventListener('pointerup', off);
-    el.addEventListener('pointercancel', off);
-    el.addEventListener('pointerleave', off);
+    el.addEventListener('pointerdown', on); el.addEventListener('pointerup', off);
+    el.addEventListener('pointercancel', off); el.addEventListener('pointerleave', off);
   };
-  bindHold('tLeft', 'left');
-  bindHold('tRight', 'right');
-  bindHold('tJump', 'jump');
+  bindHold('tLeft', 'left'); bindHold('tRight', 'right'); bindHold('tJump', 'jump');
   document.getElementById('tSword').addEventListener('pointerdown', (e) => { e.preventDefault(); useSword(); });
 
   window.addEventListener('keydown', (e) => {
