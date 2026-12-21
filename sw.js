@@ -1,4 +1,4 @@
-const CACHE_NAME = 'circo-ritmico-v2';
+const CACHE_NAME = 'circo-ritmico-v3';
 const ASSETS = [
   './',
   './index.html',
