@@ -1,0 +1,19 @@
+{
+  "name": "Circo Rítmico",
+  "short_name": "Circo Rítmico",
+  "description": "Plataformero rítmico con 6 niveles, Jefe Dragón, Carrera de 1000 m, 8 skins y Admin VAX105.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#120924",
+  "theme_color": "#ff3b7f",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%23120924'/%3E%3Ccircle cx='96' cy='96' r='64' fill='%23ff3b7f'/%3E%3Ctext x='96' y='118' font-size='72' text-anchor='middle' fill='%23fff'%3E%E2%99%AB%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
