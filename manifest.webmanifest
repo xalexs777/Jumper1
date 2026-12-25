@@ -1,7 +1,7 @@
 {
-  "name": "Circo Rítmico",
-  "short_name": "Circo Rítmico",
-  "description": "Juego de plataformas rítmico con estética de circo neón, jefes y modo carrera.",
+  "name": "Circo Jump",
+  "short_name": "Circo Jump",
+  "description": "Juego de plataformas con estética de circo neón, jefes y carrera 8P.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
