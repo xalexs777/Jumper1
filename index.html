@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <link rel="manifest" href="./manifest.webmanifest" />
-<meta name="theme-color" content="#28104e" />
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Circo Rítmico</title>
+  <title>Circo Jump</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#28104e" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
   <style>
@@ -93,7 +93,7 @@
       <button id="btnRight" type="button" class="touch-btn rounded-2xl w-16 h-16 sm:w-20 sm:h-20 flex items-center justify-center text-2xl sm:text-3xl font-bold text-amber-200 cursor-pointer">▶</button>
     </div>
     <div class="flex items-end gap-3 pointer-events-auto">
-      <button id="btnGun" type="button" class="hidden touch-btn rounded-2xl px-4 h-16 sm:h-20 flex items-center justify-center text-sm sm:text-base font-bold text-cyan-200 cursor-pointer">⚡ -30</button>
+      <button id="btnWeapon" type="button" class="hidden touch-btn rounded-2xl px-4 h-16 sm:h-20 flex items-center justify-center text-sm sm:text-base font-bold text-amber-300 cursor-pointer">⚔️ -20</button>
       <button id="btnJump" type="button" class="jump-btn rounded-full w-20 h-20 sm:w-24 sm:h-24 flex flex-col items-center justify-center text-xs sm:text-sm font-bold text-white leading-tight cursor-pointer">
         <span class="text-xl sm:text-2xl">▲</span><span>SALTAR</span>
       </button>
@@ -104,7 +104,7 @@
     <div class="relative w-full max-w-md rounded-3xl border-4 border-amber-300 bg-gradient-to-b from-[#2b1055]/95 via-[#1c0a38]/95 to-[#110722]/95 p-5 sm:p-7 text-center shadow-[0_0_60px_rgba(255,62,127,0.45)]">
       <button id="menuMuteBtn" type="button" class="absolute top-3.5 right-3.5 hud-pill rounded-full w-10 h-10 flex items-center justify-center text-lg active:scale-95 transition cursor-pointer">🔊</button>
       <div class="text-4xl sm:text-5xl mb-1 select-none">🎪✨</div>
-      <h1 class="title-shadow text-4xl sm:text-5xl font-bold text-amber-300 mb-1 tracking-tight">Circo Rítmico</h1>
+      <h1 class="title-shadow text-4xl sm:text-5xl font-bold text-amber-300 mb-1 tracking-tight">Circo Jump</h1>
       <p class="text-xs sm:text-sm text-purple-100/90 mb-4">10 niveles · Dragón (Lv.6 / 500m) · Alien (Lv.10 / 1000m)</p>
 
       <div class="grid grid-cols-2 gap-2.5 mb-3">
@@ -184,19 +184,19 @@
     const STATE_MENU = 'menu', STATE_PLAY = 'play', STATE_END = 'end';
     let gameState = STATE_MENU, gameMode = 'levels';
 
-    const SAVE_KEY = 'circo_ritmico_save_v3';
-    const COOKIE_KEY = 'cr_save_v3=';
+    const SAVE_KEY = 'circo_jump_save_v1';
+    const COOKIE_KEY = 'cj_save_v1=';
     const ADMIN_KEY = 'BAGS105';
 
     const SKINS = [
-      { id: 'acrobata', name: 'Acróbata Celeste', cost: 0, body: '#00e5ff', stripe: '#ff3e7f', hat: '#ffd166', visor: '#ffffff', glow: '#00e5ff' },
-      { id: 'payaso', name: 'Payaso Neón', cost: 15, body: '#ff3e7f', stripe: '#ffd166', hat: '#00e5ff', visor: '#fef08a', glow: '#ff3e7f' },
-      { id: 'trabajador', name: 'Trabajador', cost: 25, body: '#ff9f1c', stripe: '#1e293b', hat: '#ffd166', visor: '#e2e8f0', glow: '#fbbf24' },
-      { id: 'pirata', name: 'Capitán Pirata', cost: 35, body: '#118ab2', stripe: '#ffd166', hat: '#111827', visor: '#f8fafc', glow: '#38bdf8' },
-      { id: 'alien', name: 'Visitante Alien', cost: 45, body: '#38e59d', stripe: '#7b2cbf', hat: '#a7f3d0', visor: '#110722', glow: '#34d399' },
-      { id: 'mago', name: 'Mago Escena', cost: 55, body: '#9d4edd', stripe: '#ffd166', hat: '#240046', visor: '#f5d0fe', glow: '#c084fc' },
-      { id: 'robot', name: 'Robot Pista', cost: 65, body: '#4cc9f0', stripe: '#f72585', hat: '#e0fbfc', visor: '#00f5d4', glow: '#22d3ee' },
-      { id: 'estrella', name: 'Estrella Dorada', cost: 80, body: '#ffd166', stripe: '#ff3e7f', hat: '#ffffff', visor: '#fffbeb', glow: '#fde047' }
+      { id: 'acrobata', name: 'Acróbata Celeste', cost: 0, body: '#00e5ff', stripe: '#ff3e7f', hat: '#ffd166', visor: '#ffffff', glow: '#00e5ff', belt: '#f8fafc' },
+      { id: 'payaso', name: 'Payaso Neón', cost: 15, body: '#ff3e7f', stripe: '#ffd166', hat: '#00e5ff', visor: '#fef08a', glow: '#ff3e7f', belt: '#ffffff' },
+      { id: 'trabajador', name: 'Trabajador', cost: 25, body: '#ff9f1c', stripe: '#1e293b', hat: '#ffd166', visor: '#e2e8f0', glow: '#fbbf24', belt: '#fde047' },
+      { id: 'pirata', name: 'Capitán Pirata', cost: 35, body: '#118ab2', stripe: '#ffd166', hat: '#111827', visor: '#f8fafc', glow: '#38bdf8', belt: '#ef4444' },
+      { id: 'alien', name: 'Visitante Alien', cost: 45, body: '#38e59d', stripe: '#7b2cbf', hat: '#a7f3d0', visor: '#110722', glow: '#34d399', belt: '#a3e635' },
+      { id: 'mago', name: 'Mago Escena', cost: 55, body: '#9d4edd', stripe: '#ffd166', hat: '#240046', visor: '#f5d0fe', glow: '#c084fc', belt: '#ffd166' },
+      { id: 'robot', name: 'Robot Pista', cost: 65, body: '#4cc9f0', stripe: '#f72585', hat: '#e0fbfc', visor: '#00f5d4', glow: '#22d3ee', belt: '#94a3b8' },
+      { id: 'estrella', name: 'Estrella Dorada', cost: 80, body: '#ffd166', stripe: '#ff3e7f', hat: '#ffffff', visor: '#fffbeb', glow: '#fde047', belt: '#fb7185' }
     ];
 
     const defaultSave = () => ({
@@ -208,7 +208,7 @@
     function loadSave() {
       let raw = null;
       try { raw = localStorage.getItem(SAVE_KEY); } catch (_) {}
-      if (!raw && typeof window.name === 'string' && window.name.startsWith('CR3:')) raw = window.name.slice(4);
+      if (!raw && typeof window.name === 'string' && window.name.startsWith('CJ1:')) raw = window.name.slice(4);
       if (!raw) {
         try {
           const m = document.cookie.split('; ').find(r => r.startsWith(COOKIE_KEY));
@@ -224,7 +224,7 @@
       try {
         const str = JSON.stringify(save);
         try { localStorage.setItem(SAVE_KEY, str); } catch (_) {}
-        try { window.name = 'CR3:' + str; } catch (_) {}
+        try { window.name = 'CJ1:' + str; } catch (_) {}
         try { document.cookie = COOKIE_KEY + encodeURIComponent(str) + '; max-age=31536000; path=/; SameSite=Lax'; } catch (_) {}
         const pill = document.getElementById('hudSavePill');
         pill.textContent = '💾 Guardado';
@@ -270,7 +270,7 @@
     window.addEventListener('resize', resizeCanvas); resizeCanvas();
 
     const input = { left: false, right: false, jumpHeld: false };
-    const player = { x: 80, y: 340, w: 30, h: 36, vx: 0, vy: 0, onGround: false, coyote: 0, jumpBuffer: 0, facing: 1, squashX: 1, squashY: 1, gunCd: 0, boost: 0 };
+    const player = { x: 80, y: 340, w: 30, h: 36, vx: 0, vy: 0, onGround: false, coyote: 0, jumpBuffer: 0, facing: 1, squashX: 1, squashY: 1, weaponCd: 0, swordAnim: 0, boost: 0 };
     const pet = { x: 35, y: 355, wag: 0, barkCd: 0 };
 
     function bindPointerControl(id, onPress, onRelease) {
@@ -288,7 +288,7 @@
       if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = true;
       if (e.code === 'ArrowRight' || e.code === 'KeyD') input.right = true;
       if ((e.code === 'Space' || e.code === 'ArrowUp' || e.code === 'KeyW') && !e.repeat) { e.preventDefault(); initAudio(); input.jumpHeld = true; player.jumpBuffer = 0.14; }
-      if (e.code === 'KeyJ' || e.code === 'KeyE') fireRayGun();
+      if (e.code === 'KeyJ' || e.code === 'KeyE') useBossWeapon();
     });
     window.addEventListener('keyup', (e) => {
       if (e.code === 'ArrowLeft' || e.code === 'KeyA') input.left = false;
@@ -324,6 +324,19 @@
       if (particles.length > 140) particles.splice(0, particles.length - 140);
     }
 
+    function syncWeaponButton() {
+      const btn = document.getElementById('btnWeapon');
+      if (!boss) { btn.classList.add('hidden'); return; }
+      btn.classList.remove('hidden');
+      if (boss.kind === 'alien') {
+        btn.textContent = '⚡ -30';
+        btn.className = 'touch-btn rounded-2xl px-4 h-16 sm:h-20 flex items-center justify-center text-sm sm:text-base font-bold text-cyan-200 cursor-pointer';
+      } else {
+        btn.textContent = '⚔️ -20';
+        btn.className = 'touch-btn rounded-2xl px-4 h-16 sm:h-20 flex items-center justify-center text-sm sm:text-base font-bold text-amber-300 cursor-pointer';
+      }
+    }
+
     function createBoss(kind) {
       return kind === 'alien'
         ? { kind: 'alien', label: '🛸 JEFE ALIENÍGENA', hp: 750, maxHp: 750, tired: 0, fireCd: 1.0, minionCd: 2.4, shots: 0, bob: 0 }
@@ -342,14 +355,14 @@
           { x: 220, y: 310, w: 160, h: 20, kind: 'solid', color: '#9d4edd', state: 'ok', timer: 0 },
           { x: 540, y: 310, w: 160, h: 20, kind: 'solid', color: '#9d4edd', state: 'ok', timer: 0 }
         );
-        document.getElementById('btnGun').classList.remove('hidden');
+        syncWeaponButton();
         document.getElementById('bossBarWrap').classList.remove('hidden');
         document.getElementById('hudStageText').textContent = lv === 10 ? 'Nivel 10 · Alien' : 'Nivel 6 · Dragón';
         return;
       }
 
       boss = null;
-      document.getElementById('btnGun').classList.add('hidden');
+      syncWeaponButton();
       document.getElementById('bossBarWrap').classList.add('hidden');
 
       let x = 0, idx = 0, lastWasBeat = false;
@@ -358,7 +371,6 @@
         const w = 150 + ((x * 29) % 90);
         const y = 370 + Math.sin(x * 0.01) * 42;
         let kind = 'solid', color = '#7b2cbf', phase = 0;
-        // Plataformas aisladas: nunca dos seguidas, alternan solas sin pisarlas
         if (idx >= 2 && !lastWasBeat && (idx % 4 === 2)) {
           kind = 'beat'; color = '#ff3e7f'; lastWasBeat = true; phase = idx % 2;
         } else {
@@ -378,11 +390,20 @@
     function startGame(mode = gameMode, lv = currentLevel, meters = 0) {
       initAudio(); setModeUI(mode); currentLevel = lv; gameState = STATE_PLAY; runStars = 0;
       nextBossAt = meters >= 1000 ? 1500 : (meters >= 500 ? 1000 : 500);
-      const botColors = ['#ff595e', '#ffca3a', '#8ac926', '#1982c4', '#6a4c93', '#f72585', '#00bbf9'];
-      bots = mode === 'race' ? ['Luna', 'Toby', 'Zoe', 'Roko', 'Nora', 'Kiko', 'Rex'].map((n, i) => ({
-        name: n, color: botColors[i], dist: 0, y: 345 + (i % 3) * 10,
-        spd: ({ easy: 175, normal: 235, hard: 290, impossible: 345 }[raceDiff] || 235) * (0.9 + (i % 4) * 0.05)
-      })) : [];
+      const botBaseSpd = ({ easy: 120, normal: 155, hard: 185, impossible: 215 }[raceDiff] || 155);
+      const botPool = ['acrobata', ...SKINS.map(s => s.id)];
+      bots = mode === 'race' ? ['Luna', 'Toby', 'Zoe', 'Roko', 'Nora', 'Kiko', 'Rex'].map((n, i) => {
+        const skinId = botPool[Math.floor(Math.random() * botPool.length)];
+        const sk = SKINS.find(s => s.id === skinId) || SKINS[0];
+        return {
+          name: n,
+          skin: sk,
+          hasPet: Math.random() < 0.5,
+          dist: 0,
+          y: 342 + (i % 3) * 12,
+          spd: botBaseSpd * (0.86 + Math.random() * 0.24)
+        };
+      }) : [];
       document.getElementById('startOverlay').classList.add('hidden');
       document.getElementById('endOverlay').classList.add('hidden');
       document.getElementById('modalOverlay').classList.add('hidden');
@@ -395,7 +416,7 @@
       buildLevel(mode === 'levels' ? lv : 1, meters);
       if (mode === 'endless' && (meters === 500 || meters === 1000)) {
         boss = createBoss(meters === 1000 ? 'alien' : 'dragon');
-        document.getElementById('btnGun').classList.remove('hidden');
+        syncWeaponButton();
         document.getElementById('bossBarWrap').classList.remove('hidden');
       }
     }
@@ -404,7 +425,7 @@
       if (!boss) return;
       boss.hp = Math.max(0, boss.hp - dmg);
       spawnConfetti(camX + viewW - 105, 220, 14);
-      playTone(520, 0.12, 'sawtooth', 0.08, 180);
+      playTone(boss.kind === 'alien' ? 520 : 280, 0.12, 'sawtooth', 0.08, 180);
       if (boss.hp <= 0) {
         const reward = boss.kind === 'alien' ? 40 : 25;
         save.stars += reward;
@@ -412,25 +433,31 @@
         persistSave();
         showToast(`🎉 ¡${boss.label} vencido! +${reward} ⭐`, 2400);
         boss = null; bossProjectiles = []; alienMinions = [];
-        document.getElementById('btnGun').classList.add('hidden');
+        syncWeaponButton();
         document.getElementById('bossBarWrap').classList.add('hidden');
         if (gameMode === 'levels') goToMenu();
       }
     }
 
-    function fireRayGun() {
-      if (player.gunCd > 0 || gameState !== STATE_PLAY || !boss) return;
-      player.gunCd = 0.42;
-      const startX = player.x + player.w;
-      const startY = player.y + player.h * 0.5;
-      const endX = camX + viewW - 105;
-      const endY = 240 + Math.sin(boss.bob) * 32;
-      rayBeams.push({ x1: startX, y1: startY, x2: endX, y2: endY, life: 0.18 });
-      playTone(920, 0.11, 'sawtooth', 0.09, 260);
-      // Limpia un mini-alien si está en línea y hace 30 de daño al jefe cuando está cansado
-      if (alienMinions.length > 0) alienMinions.shift();
-      if (boss.tired > 0) damageBoss(30);
-      else showToast('⚡ Espera a que el jefe se canse para -30 HP', 1000);
+    function useBossWeapon() {
+      if (player.weaponCd > 0 || gameState !== STATE_PLAY || !boss) return;
+      player.weaponCd = 0.42;
+      if (boss.kind === 'alien') {
+        const startX = player.x + player.w;
+        const startY = player.y + player.h * 0.5;
+        const endX = camX + viewW - 105;
+        const endY = 240 + Math.sin(boss.bob) * 32;
+        rayBeams.push({ x1: startX, y1: startY, x2: endX, y2: endY, life: 0.18 });
+        playTone(920, 0.11, 'sawtooth', 0.09, 260);
+        if (alienMinions.length > 0) alienMinions.shift();
+        if (boss.tired > 0) damageBoss(30);
+        else showToast('⚡ Espera a que el Alien se canse para -30 HP', 1000);
+      } else {
+        player.swordAnim = 0.28;
+        playTone(680, 0.08, 'triangle', 0.08);
+        if (boss.tired > 0) damageBoss(20);
+        else showToast('⚔️ Espera a que el Dragón se canse para -20 HP', 1000);
+      }
     }
 
     function triggerGameOver(reason = 'Sin checkpoints.') {
@@ -451,6 +478,7 @@
 
     function goToMenu() {
       gameState = STATE_MENU; boss = null; bossProjectiles = []; alienMinions = [];
+      syncWeaponButton();
       document.getElementById('hud').classList.add('hidden');
       document.getElementById('touchControls').classList.add('hidden');
       document.getElementById('bossBarWrap').classList.add('hidden');
@@ -475,7 +503,8 @@
         dot.style.transform = 'scale(1.45)'; setTimeout(() => { dot.style.transform = 'scale(1)'; }, 90);
       }
 
-      player.gunCd = Math.max(0, player.gunCd - dt);
+      player.weaponCd = Math.max(0, player.weaponCd - dt);
+      player.swordAnim = Math.max(0, player.swordAnim - dt);
       player.boost = Math.max(0, player.boost - dt);
 
       const dir = (input.right ? 1 : 0) - (input.left ? 1 : 0);
@@ -497,13 +526,13 @@
       player.y += player.vy * dt;
       player.onGround = false;
 
-      // Ciclo rítmico automático sin necesidad de pisar las plataformas
-      const beatPhase = (timeElapsed * 0.5) % 2;
+      // Ciclo rítmico de 1 segundo visible y 1 segundo desaparecida
+      const beatPhase = timeElapsed % 2;
       for (const p of platforms) {
         if (p.kind === 'move') { const py = p.y; p.y = p.baseY + Math.sin(timeElapsed * 2.2 + p.phase) * 34; p.dy = p.y - py; }
         if (p.kind === 'beat') {
           const activePhase = (beatPhase + (p.phase % 2)) % 2;
-          p.state = activePhase < 1.1 ? 'ok' : (activePhase < 1.5 ? 'warn' : 'gone');
+          p.state = activePhase < 0.72 ? 'ok' : (activePhase < 1.0 ? 'warn' : 'gone');
         }
         if (p.state === 'gone') continue;
         if (player.x + player.w > p.x + 2 && player.x < p.x + p.w - 2 && player.vy >= 0 && prevBottom <= p.y + 18 && player.y + player.h >= p.y) {
@@ -581,7 +610,7 @@
         const isAlien = (nextBossAt % 1000 === 0);
         boss = createBoss(isAlien ? 'alien' : 'dragon');
         nextBossAt += 500;
-        document.getElementById('btnGun').classList.remove('hidden');
+        syncWeaponButton();
         document.getElementById('bossBarWrap').classList.remove('hidden');
         showToast(`🎪 ¡${boss.label} (${nextBossAt - 500}m)!`, 2200);
       }
@@ -593,7 +622,7 @@
       }
 
       if (gameMode === 'race') {
-        for (const b of bots) b.dist = Math.min(1000, b.dist + b.spd * dt * 0.14);
+        for (const b of bots) b.dist = Math.min(1000, b.dist + b.spd * dt * 0.12);
         const rank = bots.filter(b => b.dist > distanceM).length + 1;
         document.getElementById('hudRaceRank').textContent = `${rank}.º / 8`;
         if (distanceM >= 1000) {
@@ -633,6 +662,25 @@
         ctx.fillStyle = l.color; ctx.beginPath(); ctx.arc(x, y, l.r, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
+    }
+
+    function drawCharacterBody(x, y, w, h, sk, facing, squashX, squashY, hasPet) {
+      if (hasPet) {
+        ctx.fillStyle = '#d4a373'; roundRect(x - 36, y + h - 18, 24, 15, 6); ctx.fill();
+        ctx.fillStyle = '#6f4518'; roundRect(x - 19, y + h - 25, 9, 9, 4); ctx.fill();
+      }
+      ctx.save(); ctx.translate(x + w / 2, y + h); ctx.scale(squashX, squashY);
+      ctx.shadowColor = sk.glow; ctx.shadowBlur = 12;
+      ctx.fillStyle = sk.body; roundRect(-w / 2, -h, w, h, 10); ctx.fill();
+      ctx.shadowBlur = 0;
+      ctx.strokeStyle = 'rgba(255,255,255,0.45)'; ctx.lineWidth = 2; roundRect(-w / 2, -h, w, h, 10); ctx.stroke();
+      ctx.fillStyle = sk.stripe; roundRect(-w / 2 + 4, -h + 17, w - 8, 7, 3); ctx.fill();
+      ctx.fillStyle = sk.belt; roundRect(-w / 2 + 7, -10, w - 14, 5, 2); ctx.fill();
+      ctx.fillStyle = sk.hat; roundRect(-w / 2 + 3, -h - 8, w - 6, 9, 4); ctx.fill();
+      const eyeOffset = facing * 4;
+      ctx.fillStyle = sk.visor; ctx.beginPath(); ctx.arc(-5 + eyeOffset, -h + 11, 4.5, 0, Math.PI * 2); ctx.arc(5 + eyeOffset, -h + 11, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = '#14082b'; ctx.beginPath(); ctx.arc(-4 + eyeOffset * 1.2, -h + 11, 2.2, 0, Math.PI * 2); ctx.arc(6 + eyeOffset * 1.2, -h + 11, 2.2, 0, Math.PI * 2); ctx.fill();
+      ctx.restore();
     }
 
     function drawDragon(bx, by, tired) {
@@ -687,35 +735,30 @@
         ctx.fillStyle = '#ffffff'; ctx.font = 'bold 14px Fredoka'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('★', 0, 1); ctx.restore();
       }
 
-      // 7 bots visibles en Carrera 8P
       if (gameMode === 'race') {
         for (const b of bots) {
           const bx = b.dist * 8;
-          ctx.fillStyle = b.color; roundRect(bx, b.y, 24, 28, 8); ctx.fill();
+          drawCharacterBody(bx, b.y, 26, 32, b.skin, 1, 1, 1, b.hasPet);
           ctx.fillStyle = '#ffffff'; ctx.font = 'bold 11px Fredoka'; ctx.textAlign = 'center';
-          ctx.fillText(b.name, bx + 12, b.y - 6);
+          ctx.fillText(b.name, bx + 13, b.y - 14);
         }
       }
 
-      if (save.ownedPet && save.petEnabled) {
-        ctx.fillStyle = '#d4a373'; roundRect(pet.x, pet.y, 26, 16, 6); ctx.fill();
-        ctx.fillStyle = '#6f4518'; roundRect(pet.x + 17, pet.y - 7, 10, 10, 4); ctx.fill();
-      }
-
       const sk = SKINS.find(s => s.id === save.equippedSkin) || SKINS[0];
-      ctx.save(); ctx.translate(player.x + player.w / 2, player.y + player.h); ctx.scale(player.squashX, player.squashY);
-      ctx.shadowColor = sk.glow; ctx.shadowBlur = 12;
-      ctx.fillStyle = sk.body; roundRect(-player.w / 2, -player.h, player.w, player.h, 10); ctx.fill();
-      ctx.shadowBlur = 0;
-      ctx.fillStyle = sk.stripe; roundRect(-player.w / 2 + 4, -player.h + 18, player.w - 8, 8, 3); ctx.fill();
-      ctx.fillStyle = sk.hat; roundRect(-player.w / 2 + 3, -player.h - 8, player.w - 6, 9, 4); ctx.fill();
-      const eyeOffset = player.facing * 4;
-      ctx.fillStyle = sk.visor; ctx.beginPath(); ctx.arc(-5 + eyeOffset, -player.h + 11, 4.5, 0, Math.PI * 2); ctx.arc(5 + eyeOffset, -player.h + 11, 4.5, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = '#14082b'; ctx.beginPath(); ctx.arc(-4 + eyeOffset * 1.2, -player.h + 11, 2.2, 0, Math.PI * 2); ctx.arc(6 + eyeOffset * 1.2, -player.h + 11, 2.2, 0, Math.PI * 2); ctx.fill();
+      drawCharacterBody(player.x, player.y, player.w, player.h, sk, player.facing, player.squashX, player.squashY, save.ownedPet && save.petEnabled);
+
       if (boss) {
-        ctx.fillStyle = '#00e5ff'; roundRect(player.w / 2 - 2, -23, 18, 9, 3); ctx.fill();
+        ctx.save(); ctx.translate(player.x + player.w / 2, player.y + player.h);
+        if (boss.kind === 'alien') {
+          ctx.fillStyle = '#00e5ff'; roundRect(player.w / 2 - 2, -23, 18, 9, 3); ctx.fill();
+        } else {
+          ctx.strokeStyle = '#ffd166'; ctx.lineWidth = 6; ctx.beginPath();
+          ctx.moveTo(player.w / 2, -18);
+          ctx.lineTo(player.w / 2 + (player.swordAnim > 0 ? 68 : 34), -24);
+          ctx.stroke();
+        }
+        ctx.restore();
       }
-      ctx.restore();
 
       for (const rb of rayBeams) {
         ctx.save(); ctx.strokeStyle = '#00e5ff'; ctx.lineWidth = 7; ctx.shadowColor = '#ffd166'; ctx.shadowBlur = 16;
@@ -778,13 +821,16 @@
         const btn = document.createElement('button');
         btn.className = `w-full rounded-xl p-2.5 flex justify-between items-center font-bold border-2 ${eq ? 'border-amber-300 bg-amber-300/15' : 'border-white/20 bg-white/10'} cursor-pointer`;
         btn.innerHTML = `<span class="flex items-center gap-3">
-          <span class="relative w-10 h-10 rounded-xl border-2 border-white/70 flex flex-col overflow-hidden" style="box-shadow:0 0 12px ${sk.glow}66;">
-            <span style="height:26%;background:${sk.hat};"></span>
-            <span style="height:48%;background:${sk.body};display:flex;align-items:center;justify-content:center;gap:3px;">
-              <span style="width:5px;height:5px;border-radius:999px;background:${sk.visor};"></span>
-              <span style="width:5px;height:5px;border-radius:999px;background:${sk.visor};"></span>
+          <span class="relative w-10 h-11 rounded-xl border-2 border-white/80 flex flex-col overflow-hidden" style="box-shadow:0 0 14px ${sk.glow}88;">
+            <span style="height:22%;background:${sk.hat};"></span>
+            <span style="height:56%;background:${sk.body};display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;">
+              <span style="display:flex;gap:3px;">
+                <span style="width:6px;height:6px;border-radius:999px;background:${sk.visor};"></span>
+                <span style="width:6px;height:6px;border-radius:999px;background:${sk.visor};"></span>
+              </span>
+              <span style="width:82%;height:4px;border-radius:2px;background:${sk.stripe};"></span>
             </span>
-            <span style="height:26%;background:${sk.stripe};"></span>
+            <span style="height:22%;background:${sk.belt};"></span>
           </span>
           <span>${sk.name}</span>
         </span><span class="text-amber-300">${eq ? 'Equipada' : (owned ? 'Equipar' : `${sk.cost} ⭐`)}</span>`;
@@ -832,13 +878,17 @@
     });
 
     document.getElementById('closeModalBtn').onclick = () => document.getElementById('modalOverlay').classList.add('hidden');
-    document.getElementById('btnGun').onclick = fireRayGun;
+    document.getElementById('btnWeapon').onclick = useBossWeapon;
     document.getElementById('playBtn').onclick = () => startGame(gameMode, currentLevel);
     document.getElementById('retryBtn').onclick = () => startGame(gameMode, currentLevel);
     document.getElementById('hudHomeBtn').onclick = goToMenu;
     document.getElementById('endHomeBtn').onclick = goToMenu;
     document.getElementById('hudMuteBtn').onclick = toggleMute;
     document.getElementById('menuMuteBtn').onclick = toggleMute;
+
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => { navigator.serviceWorker.register('./sw.js').catch(() => {}); });
+    }
 
     persistSave();
     let lastT = performance.now();
@@ -848,12 +898,5 @@
     }
     requestAnimationFrame(mainLoop);
   </script>
-  <script>
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => {
-      navigator.serviceWorker.register('./sw.js').catch(() => {});
-    });
-  }
-</script>
 </body>
 </html>
